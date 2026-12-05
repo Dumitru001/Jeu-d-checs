@@ -8,21 +8,10 @@ data class BoardTheme(
     val darkSquare: Color
 )
 
-//NOS THEMES POUR L'échiquier :
-val ClassicWood = BoardTheme(
-    name = "Classic Wood",
-    lightSquare = Cream,
-    darkSquare = WalnutBrown
-)
+val ClassicWood = BoardTheme("Classic Wood", Cream, WalnutBrown)
+val OceanSlate = BoardTheme("Ocean Slate", PaleGreyBlue, SteelBlue)
+val ForestGreen = BoardTheme("Forest Green", SoftIvory, MossGreen)
 
-val OceanSlate = BoardTheme(
-    name = "Ocean Slate",
-    lightSquare = PaleGreyBlue,
-    darkSquare = SteelBlue
-)
+val listeThemes = listOf(ClassicWood, OceanSlate, ForestGreen)
 
-val ForestGreen = BoardTheme(
-    name = "Forest Green",
-    lightSquare = SoftIvory,
-    darkSquare = MossGreen
-)
+fun themeParNom(nom: String): BoardTheme = listeThemes.find { it.name == nom } ?: ForestGreen
