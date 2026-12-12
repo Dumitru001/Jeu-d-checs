@@ -70,8 +70,8 @@ fun ProfilScreen(id: Int, vm: ProfilViewModel = viewModel(), onDeconnexion: () -
             Text("${p.prenom} ${p.nom}", style = MaterialTheme.typography.headlineSmall)
             Text("Rôle : ${p.role}")
             Spacer(Modifier.height(50.dp))
-            Text("Thème de l'échiquier")
-            Box(Modifier.width(125.dp)) {
+            Text("Thème")
+            Box(Modifier.width(150.dp)) {
                 Button(
                     onClick = { menuOuvert = true },
                     modifier = Modifier.fillMaxWidth(),
@@ -80,7 +80,7 @@ fun ProfilScreen(id: Int, vm: ProfilViewModel = viewModel(), onDeconnexion: () -
                 DropdownMenu(
                     expanded = menuOuvert,
                     onDismissRequest = { menuOuvert = false },
-                    modifier = Modifier.width(125.dp)
+                    modifier = Modifier.width(150.dp)
                 ) {
                     listeThemes.forEach { t ->
                         DropdownMenuItem(
@@ -95,7 +95,7 @@ fun ProfilScreen(id: Int, vm: ProfilViewModel = viewModel(), onDeconnexion: () -
             }
             Spacer(Modifier.height(50.dp))
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Pivoter les pièces")
+                Text("Pivoter l'échiquier")
                 Checkbox(
                     checked = p.pivoterPieces,
                     onCheckedChange = { vm.modifier(p.copy(pivoterPieces = it)) },

@@ -23,7 +23,7 @@ val ClassicWood = BoardTheme(
     "Classic Wood", Cream, WalnutBrown,
     whiteFill = Color(0xFFFFF8E7), whiteOutline = Color(0xFF3B2A1A),
     blackFill = Color(0xFF3B2A1A), blackOutline = Color(0xFF131000),
-    background = Color(0xFFFFD59D), activeTurn = Color(0xFF5C3D24)
+    background = Color(0xFFD2A57D), activeTurn = Color(0xFF5C3D24)
 )
 val OceanSlate = BoardTheme(
     "Ocean Slate", PaleGreyBlue, SteelBlue,
@@ -35,7 +35,7 @@ val ForestGreen = BoardTheme(
     "Forest Green", SoftIvory, MossGreen,
     whiteFill = Color(0xFFFFFFFF), whiteOutline = Color(0xFF2B3A1F),
     blackFill = Color(0xFF2B3A1F), blackOutline = Color(0xFF021300),
-    background = Color(0xFFD9FFA4), activeTurn = Color(0xFF3F5B2B)
+    background = Color(0xFF96CB83), activeTurn = Color(0xFF3F5B2B)
 )
 
 val listeThemes = listOf(ClassicWood, OceanSlate, ForestGreen)
