@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Nicholas Birla-Eliade and Dumitru Terguta.
+ * All rights reserved. Proprietary and confidential. See LICENSE.
+ */
+
 package gg.techinfo.p56.ui.theme
 
 import androidx.compose.ui.graphics.Color
@@ -5,12 +10,33 @@ import androidx.compose.ui.graphics.Color
 data class BoardTheme(
     val name: String,
     val lightSquare: Color,
-    val darkSquare: Color
+    val darkSquare: Color,
+    val whiteFill: Color = Color.White,
+    val whiteOutline: Color = Color.Black,
+    val blackFill: Color = Color.Black,
+    val blackOutline: Color = Color.White,
+    val background: Color = Color(0xFFFAFAF5),
+    val activeTurn: Color = Color.Black
 )
 
-val ClassicWood = BoardTheme("Classic Wood", Cream, WalnutBrown)
-val OceanSlate = BoardTheme("Ocean Slate", PaleGreyBlue, SteelBlue)
-val ForestGreen = BoardTheme("Forest Green", SoftIvory, MossGreen)
+val ClassicWood = BoardTheme(
+    "Classic Wood", Cream, WalnutBrown,
+    whiteFill = Color(0xFFFFF8E7), whiteOutline = Color(0xFF3B2A1A),
+    blackFill = Color(0xFF3B2A1A), blackOutline = Color(0xFF131000),
+    background = Color(0xFFFFD59D), activeTurn = Color(0xFF5C3D24)
+)
+val OceanSlate = BoardTheme(
+    "Ocean Slate", PaleGreyBlue, SteelBlue,
+    whiteFill = Color(0xFFFFFFFF), whiteOutline = Color(0xFF1F2D3A),
+    blackFill = Color(0xFF1F2D3A), blackOutline = Color(0xFF000817),
+    background = Color(0xFF93B4B2), activeTurn = Color(0xFF2F4858)
+)
+val ForestGreen = BoardTheme(
+    "Forest Green", SoftIvory, MossGreen,
+    whiteFill = Color(0xFFFFFFFF), whiteOutline = Color(0xFF2B3A1F),
+    blackFill = Color(0xFF2B3A1F), blackOutline = Color(0xFF021300),
+    background = Color(0xFFD9FFA4), activeTurn = Color(0xFF3F5B2B)
+)
 
 val listeThemes = listOf(ClassicWood, OceanSlate, ForestGreen)
 

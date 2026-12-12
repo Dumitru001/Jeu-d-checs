@@ -1,4 +1,11 @@
 /*
+ * Copyright (c) 2026 Nicholas Birla-Eliade and Dumitru Terguta.
+ * All rights reserved. Proprietary and confidential. See LICENSE.
+ * Portions derived from the course template remain under Apache 2.0
+ * (see LICENSE-APACHE.txt).
+ */
+
+/*
  * Copyright (C) 2023 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -68,6 +75,8 @@ import gg.techinfo.p56.ui.screen.InscriptionScreen
 import gg.techinfo.p56.ui.screen.PartieScreen
 import gg.techinfo.p56.ui.screen.ProfilScreen
 import gg.techinfo.p56.ui.theme.ProjetVideTheme
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.NavigationBarItemDefaults
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -110,11 +119,18 @@ fun App() {
     Scaffold(
         bottomBar = {
             if (connecte && !large) {
-                NavigationBar {
+                NavigationBar(containerColor = Color.Black) {
                     onglets.forEach { (r, nom, icone) ->
                         NavigationBarItem(
                             selected = route == r, onClick = { aller(r) },
-                            icon = { Icon(icone, contentDescription = null) }, label = { Text(nom) }
+                            icon = { Icon(icone, contentDescription = null) }, label = { Text(nom) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = Color.White,
+                                selectedTextColor = Color.White,
+                                unselectedIconColor = Color.White,
+                                unselectedTextColor = Color.White,
+                                indicatorColor = Color(0xFF444444)
+                            )
                         )
                     }
                 }

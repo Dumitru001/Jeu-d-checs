@@ -1,0 +1,31 @@
+<!--
+  Copyright (c) 2026 Nicholas Birla-Eliade. All rights reserved.
+  Proprietary and confidential. See LICENSE.
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp"
+    android:height="256dp"
+    android:viewportWidth="67.733"
+    android:viewportHeight="67.733">
+  <path
+      android:pathData="m57.15,59.267c-4.268,2.811 -9.207,4.223 -14.817,4.233 -5.644,-5.644 -11.289,-5.644 -16.933,0C19.737,62.895 13.925,62.457 10.583,59.267v-8.467l8.914,-5.49 5.903,-5.093 4.233,-6.35v-8.467l-6.35,4.233h-2.117l-8.467,4.233 -6.35,-8.467 8.467,-6.35 6.35,-8.467 12.7,-6.35 8.467,2.117 6.35,4.233 4.233,12.7 -2.117,12.7 -2.974,6.35 3.101,5.238 6.223,3.228z"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.11667"
+      android:fillColor="#000000"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="m57.15,50.8v8.467c0,2.117 -10.583,4.233 -14.817,4.233 -5.644,-5.644 -11.289,-5.644 -16.933,0 -4.233,0 -14.817,-2.117 -14.817,-4.233V50.8C19.05,46.567 33.867,35.983 29.633,27.517m2.117,-4.233c-2.117,4.233 -6.35,6.35 -10.583,6.35 -2.117,0 -5.298,4.233 -8.467,4.233L6.35,25.4C12.7,23.283 19.05,12.7 21.167,10.583M35.983,4.233c8.467,0 16.933,8.467 16.933,21.167 0,12.7 -12.7,19.05 4.233,25.4"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.11666667"
+      android:fillColor="#00000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M21.167,10.583 L16.933,4.233h19.05"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.11666667"
+      android:fillColor="#000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+</vector>

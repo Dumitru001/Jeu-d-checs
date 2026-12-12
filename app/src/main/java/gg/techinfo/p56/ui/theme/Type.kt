@@ -1,4 +1,11 @@
 /*
+ * Copyright (c) 2026 Nicholas Birla-Eliade and Dumitru Terguta.
+ * All rights reserved. Proprietary and confidential. See LICENSE.
+ * Portions derived from the course template remain under Apache 2.0
+ * (see LICENSE-APACHE.txt).
+ */
+
+/*
  * Copyright (C) 2023 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");

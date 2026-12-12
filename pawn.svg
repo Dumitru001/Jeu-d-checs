@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="256"
+   height="256"
+   viewBox="0 0 67.733334 67.733333"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   sodipodi:docname="pawn.svg"
+   inkscape:export-filename="..\Downloads\PawnFull.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="true"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="2.3119077"
+     inkscape:cx="94.510693"
+     inkscape:cy="160.25726"
+     inkscape:window-width="1920"
+     inkscape:window-height="1017"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="2.1166667"
+       spacingy="2.1166667"
+       empcolor="#00e50a"
+       empopacity="0.28627451"
+       color="#0099e5"
+       opacity="0.18039216"
+       empspacing="4"
+       enabled="true"
+       visible="true"
+       dotted="false" />
+    <inkscape:grid
+       type="axonomgrid"
+       id="grid2"
+       units="px"
+       originx="128"
+       originy="128"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#aa6300"
+       empopacity="0.40392157"
+       color="#0099e5"
+       opacity="0"
+       empspacing="6"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       enabled="false"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       style="fill:#000000;stroke-width:2.11667;stroke-linecap:round;stroke-linejoin:round"
+       d="m 25.400001,25.400001 -2.116667,4.233335 2.116667,4.233333 8.466668,2.116667 8.466666,-2.116667 2.116667,-4.233333 -2.116667,-4.233335 -8.466666,-2.116666 z"
+       id="path1" />
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:2.11666667;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="m 25.400001,33.866669 c 0,8.466668 -6.349999,8.466667 -14.816667,16.933334 v 8.466668 c 0,2.116668 10.583334,4.233333 14.816667,4.233333 5.644445,-5.644444 11.288889,-5.644445 16.933334,0 4.233334,0 14.816668,-2.116667 14.816668,-4.233333 V 50.800003 C 48.683336,42.333336 42.333335,42.333336 42.333335,33.866669"
+       id="path13"
+       sodipodi:nodetypes="cccccccc" />
+    <circle
+       style="opacity:1;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:2.11667;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       id="path14"
+       cx="33.866669"
+       cy="15.548144"
+       r="12.700001" />
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:2.11666667;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="m 25.400001,33.866669 c 0,-2.116667 -2.116666,-2.116667 -4.233334,-4.233333 -2.116666,-2.116668 2.116668,-4.233334 4.233334,-4.233335"
+       id="path15"
+       sodipodi:nodetypes="ccc" />
+    <path
+       style="opacity:1;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:2.11666667;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="m 42.333335,33.866669 c 0,-2.116667 2.116667,-2.116667 4.233334,-4.233333 2.116667,-2.116668 -2.116667,-4.233334 -4.233334,-4.233335"
+       id="path16"
+       sodipodi:nodetypes="ccc" />
+  </g>
+</svg>

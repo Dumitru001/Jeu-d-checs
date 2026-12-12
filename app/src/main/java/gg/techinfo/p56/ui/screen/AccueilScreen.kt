@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Nicholas Birla-Eliade and Dumitru Terguta.
+ * All rights reserved. Proprietary and confidential. See LICENSE.
+ */
+
 package gg.techinfo.p56.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +26,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import gg.techinfo.p56.ui.theme.themeParNom
 import gg.techinfo.p56.ui.viewmodel.AccueilViewModel
 import gg.techinfo.p56.ui.viewmodel.ProfilViewModel
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Button
 
 @Composable
 fun AccueilScreen(
@@ -30,18 +38,35 @@ fun AccueilScreen(
 ) {
     val texte by vm.texte.collectAsState()
     val cases by vm.cases.collectAsState()
+    val tourBlancs by vm.tourBlancs.collectAsState()
+    val selection by vm.selection.collectAsState()
+    val coups by vm.coupsPossibles.collectAsState()
+    val occupe by vm.occupe.collectAsState()
+    val fin by vm.fin.collectAsState()
+    JouerSons(vm.son)
     val profil by remember(profilId) { profilVm.profil(profilId) }.collectAsState(initial = null)
     val theme = themeParNom(profil?.themeEchiquier ?: "")
 
-    Column(
-        Modifier.fillMaxSize().padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text("Accueil", style = MaterialTheme.typography.headlineMedium)
-        Text(texte)
-        Spacer(Modifier.height(16.dp))
-        if (cases.isNotEmpty()) {
-            Echiquier(cases, null, {}, Modifier.fillMaxWidth().widthIn(max = 480.dp), theme)
+    Box(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.fillMaxSize().background(theme.background).padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text("Accueil", style = MaterialTheme.typography.headlineMedium)
+            Text(texte)
+            Spacer(Modifier.height(16.dp))
+            if (cases.isNotEmpty()) {
+                Column(Modifier.fillMaxWidth().widthIn(max = 480.dp)) {
+                    BarreTour(!tourBlancs, theme)
+                    Echiquier(cases, selection, { vm.cliquer(it) }, Modifier.fillMaxWidth(), theme, coups)
+                    BarreTour(tourBlancs, theme)
+                }
+                Spacer(Modifier.height(16.dp))
+                Button(onClick = { vm.indice() }, enabled = selection == null && !occupe && !fin) {
+                    Text("Indice")
+                }
+            }
         }
+        if (fin) EcranFin("Puzzle Résolu", null, null)
     }
 }

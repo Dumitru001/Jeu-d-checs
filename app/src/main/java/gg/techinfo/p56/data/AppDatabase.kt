@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Nicholas Birla-Eliade and Dumitru Terguta.
+ * All rights reserved. Proprietary and confidential. See LICENSE.
+ */
+
 package gg.techinfo.p56.data
 
 import android.content.Context
@@ -14,7 +19,7 @@ import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
 
-@Database(entities = [Profil::class], version = 3)
+@Database(entities = [Profil::class], version = 4)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun profilDao(): ProfilDao
 

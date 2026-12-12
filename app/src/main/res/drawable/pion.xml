@@ -1,0 +1,45 @@
+<!--
+  Copyright (c) 2026 Nicholas Birla-Eliade. All rights reserved.
+  Proprietary and confidential. See LICENSE.
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp"
+    android:height="256dp"
+    android:viewportWidth="67.733"
+    android:viewportHeight="67.733">
+  <path
+      android:pathData="m25.4,25.4 l-2.117,4.233 2.117,4.233 8.467,2.117 8.467,-2.117 2.117,-4.233 -2.117,-4.233 -8.467,-2.117z"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.11667"
+      android:fillColor="#000000"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="m25.4,33.867c0,8.467 -6.35,8.467 -14.817,16.933v8.467c0,2.117 10.583,4.233 14.817,4.233 5.644,-5.644 11.289,-5.644 16.933,0 4.233,0 14.817,-2.117 14.817,-4.233V50.8C48.683,42.333 42.333,42.333 42.333,33.867"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.11666667"
+      android:fillColor="#000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M33.867,15.548m-12.7,0a12.7,12.7 0,1 1,25.4 0a12.7,12.7 0,1 1,-25.4 0"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.11667"
+      android:fillColor="#000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="m25.4,33.867c0,-2.117 -2.117,-2.117 -4.233,-4.233 -2.117,-2.117 2.117,-4.233 4.233,-4.233"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.11666667"
+      android:fillColor="#000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="m42.333,33.867c0,-2.117 2.117,-2.117 4.233,-4.233 2.117,-2.117 -2.117,-4.233 -4.233,-4.233"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.11666667"
+      android:fillColor="#000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+</vector>

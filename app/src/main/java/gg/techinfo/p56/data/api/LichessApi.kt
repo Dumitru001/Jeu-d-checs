@@ -1,10 +1,15 @@
+/*
+ * Copyright (c) 2026 Nicholas Birla-Eliade and Dumitru Terguta.
+ * All rights reserved. Proprietary and confidential. See LICENSE.
+ */
+
 package gg.techinfo.p56.data.api
 
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 
-data class PuzzleInfo(val id: String, val rating: Int)
+data class PuzzleInfo(val id: String, val rating: Int, val solution: List<String>)
 data class GameInfo(val pgn: String)
 data class DailyPuzzleResponse(val game: GameInfo, val puzzle: PuzzleInfo)
 

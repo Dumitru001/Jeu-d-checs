@@ -1,0 +1,25 @@
+<!--
+  Copyright (c) 2026 Nicholas Birla-Eliade. All rights reserved.
+  Proprietary and confidential. See LICENSE.
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp"
+    android:height="256dp"
+    android:viewportWidth="67.733"
+    android:viewportHeight="67.733">
+  <path
+      android:pathData="m21.167,31.75c0,8.467 -2.117,10.583 -10.583,19.05v8.467c0,2.117 10.583,4.233 14.817,4.233 5.644,-5.644 11.289,-5.644 16.933,0 4.233,0 14.817,-2.117 14.817,-4.233V50.8C48.683,42.333 46.567,40.217 46.567,31.75"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.11666667"
+      android:fillColor="#000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="m12.7,4.233h8.467c0,4.233 2.117,8.467 4.233,8.467 2.117,0 4.233,-4.233 4.233,-8.467h8.467c0,4.233 2.117,8.467 4.233,8.467 2.117,0 4.233,-4.233 4.233,-8.467h8.467c0,29.633 -12.7,29.633 -21.167,29.633 -8.467,0 -21.167,0 -21.167,-29.633z"
+      android:strokeLineJoin="round"
+      android:strokeWidth="2.11666667"
+      android:fillColor="#000000"
+      android:strokeColor="#ffffff"
+      android:strokeLineCap="round"/>
+</vector>

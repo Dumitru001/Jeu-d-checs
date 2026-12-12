@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Nicholas Birla-Eliade and Dumitru Terguta.
+ * All rights reserved. Proprietary and confidential. See LICENSE.
+ */
+
 package gg.techinfo.p56.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
@@ -26,7 +31,7 @@ fun ConnexionScreen(vm: AuthViewModel = viewModel(), onSucces: (Int) -> Unit) {
     var mdp by remember { mutableStateOf("") }
     var erreur by remember { mutableStateOf("") }
 
-    Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center) {
+    Column(Modifier.fillMaxSize().padding(24.dp).padding(top = 48.dp), verticalArrangement = Arrangement.Top) {
         OutlinedTextField(nom, { nom = it }, label = { Text("Nom") }, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(
             mdp, { mdp = it }, label = { Text("Mot de passe") },
