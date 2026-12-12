@@ -21,7 +21,7 @@ particular, they may not share, send, upload or otherwise provide the
 source code, the repository, the app package (APK), the audio files, the
 icons, or any copy or build of the project, in any form, to any other person.
 
-The audio files (on, off, move, eat, mate and draw) present under res/raw
+The audio files (on, off, move, eat, fail, mate and draw) present under res/raw
 and the chess piece icons (present in the root repository as svg files and
 in the res/drawable folder) were created by, and are the exclusive property of,
 Nicholas Birla-Eliade. Dumitru Terguta is permitted to use them only within this
