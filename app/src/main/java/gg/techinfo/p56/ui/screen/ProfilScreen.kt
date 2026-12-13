@@ -5,16 +5,28 @@
 
 package gg.techinfo.p56.ui.screen
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -22,48 +34,51 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import gg.techinfo.p56.ui.theme.listeThemes
+import gg.techinfo.p56.ui.theme.themeParNom
 import gg.techinfo.p56.ui.viewmodel.ProfilViewModel
 import java.io.File
-import androidx.compose.runtime.*
-import gg.techinfo.p56.ui.theme.listeThemes
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Checkbox
-import androidx.compose.foundation.background
-import gg.techinfo.p56.ui.theme.themeParNom
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.layout.width
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.material3.CheckboxDefaults
 
 
 @Composable
 fun ProfilScreen(id: Int, vm: ProfilViewModel = viewModel(), onDeconnexion: () -> Unit) {
-    val profil by vm.profil(id).collectAsState(initial = null)
+    val profil by remember(id) { vm.profil(id) }.collectAsState(initial = null)
     var edition by remember { mutableStateOf(false) }
     var nom by remember { mutableStateOf("") }
     var prenom by remember { mutableStateOf("") }
     var role by remember { mutableStateOf("") }
+    var mdp by remember { mutableStateOf("") }
+    var confirmation by remember { mutableStateOf("") }
+    var erreur by remember { mutableStateOf("") }
     var menuOuvert by remember { mutableStateOf(false) }
+    var confirmerSuppression by remember { mutableStateOf(false) }
+
+    // Ouvre l'appareil photo et remplace la photo de profil
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
+        if (bitmap != null) vm.changerPhoto(id, bitmap)
+    }
 
     val p = profil ?: return
 
-    Column(Modifier.fillMaxSize().background(themeParNom(p.themeEchiquier).background).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+        Modifier.fillMaxSize().background(themeParNom(p.themeEchiquier).background)
+            .verticalScroll(rememberScrollState()).padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         AsyncImage(
             model = File(p.photoPath), contentDescription = "Photo",
-            modifier = Modifier.size(120.dp).clip(CircleShape),
+            modifier = Modifier.size(120.dp).clip(CircleShape).clickable { camera.launch(null) },
             contentScale = ContentScale.Crop
         )
         if (!edition) {
@@ -106,15 +121,66 @@ fun ProfilScreen(id: Int, vm: ProfilViewModel = viewModel(), onDeconnexion: () -
                     )
                 )
             }
+            Spacer(Modifier.height(50.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = {
+                    nom = p.nom
+                    prenom = p.prenom
+                    role = p.role
+                    mdp = ""
+                    confirmation = ""
+                    erreur = ""
+                    edition = true
+                }) {
+                    Text("Modifier le compte", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                }
+                Text("·", color = Color.Gray)
+                TextButton(onClick = { confirmerSuppression = true }) {
+                    Text("Supprimer le compte", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                }
+            }
         } else {
+            Spacer(Modifier.height(16.dp))
             OutlinedTextField(nom, { nom = it }, label = { Text("Nom") }, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(prenom, { prenom = it }, label = { Text("Prénom") }, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(role, { role = it }, label = { Text("Rôle") }, modifier = Modifier.fillMaxWidth())
-            Button(onClick = {
-                vm.modifier(p.copy(nom = nom, prenom = prenom, role = role))
-                edition = false
-            }) { Text("Enregistrer") }
+            OutlinedTextField(
+                mdp, { mdp = it }, label = { Text("Nouveau mot de passe") },
+                supportingText = { Text("Laisse vide pour garder l'ancien") },
+                visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth()
+            )
+            OutlinedTextField(
+                confirmation, { confirmation = it }, label = { Text("Confirmer le mot de passe") },
+                visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth()
+            )
+            if (erreur.isNotEmpty()) Text(erreur, color = MaterialTheme.colorScheme.error)
+            Spacer(Modifier.height(8.dp))
+            Row {
+                OutlinedButton(onClick = { edition = false }) { Text("Annuler") }
+                Spacer(Modifier.width(12.dp))
+                Button(onClick = {
+                    vm.modifierCompte(id, nom.trim(), prenom.trim(), role.trim(), mdp, confirmation) { msg ->
+                        if (msg == null) edition = false else erreur = msg
+                    }
+                }) { Text("Enregistrer") }
+            }
         }
     }
-}
 
+    if (confirmerSuppression) {
+        AlertDialog(
+            onDismissRequest = { confirmerSuppression = false },
+            title = { Text("Supprimer le compte") },
+            text = { Text("Cette action est définitive. Ton compte et ta photo seront supprimés.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmerSuppression = false
+                    vm.supprimerCompte(id) { onDeconnexion() }
+                }) { Text("Supprimer", color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmerSuppression = false }) { Text("Annuler") }
+            }
+        )
+    }
+}
