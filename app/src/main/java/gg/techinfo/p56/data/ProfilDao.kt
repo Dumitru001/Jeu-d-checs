@@ -16,8 +16,10 @@ import kotlinx.coroutines.flow.Flow
 interface ProfilDao {
     @Insert
     suspend fun ajouter(p: Profil): Long
-    @Query("SELECT * FROM Profil WHERE nom = :nom LIMIT 1") suspend fun trouverParNom(nom: String): Profil?
-    @Query("SELECT * FROM Profil WHERE id = :id") fun parId(id: Int): Flow<Profil?>
+    @Query("SELECT * FROM Profil WHERE nom = :nom LIMIT 1")
+    suspend fun trouverParNom(nom: String): Profil?
+    @Query("SELECT * FROM Profil WHERE id = :id")
+    fun parId(id: Int): Flow<Profil?>
     @Update
     suspend fun modifier(p: Profil)
     @Delete

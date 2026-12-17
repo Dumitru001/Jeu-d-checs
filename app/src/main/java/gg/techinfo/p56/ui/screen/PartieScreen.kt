@@ -54,6 +54,7 @@ import kotlinx.coroutines.flow.Flow
 import gg.techinfo.p56.ui.viewmodel.SONS_EAT
 import gg.techinfo.p56.ui.viewmodel.SONS_MOVE
 
+//**PAGE JOUER 1VS1
 @Composable
 fun PartieScreen(
     profilId: Int,
@@ -74,7 +75,7 @@ fun PartieScreen(
     val pivoter = (profil?.pivoterPieces ?: false) && tour == "Noirs"
 
     Box(Modifier.fillMaxSize().background(theme.background), contentAlignment = Alignment.Center) {
-        Column(Modifier.fillMaxWidth().widthIn(max = 480.dp).padding(10.dp)) {
+        Column(Modifier.widthIn(max = 300.dp).fillMaxWidth().widthIn(max = 480.dp).padding(10.dp)) {
             Points(blancsManges, profil?.pivoterPieces ?: false)
             if (profil?.pivoterPieces != true) Spacer(Modifier.height(3.dp))
             ListeManges(blancsManges, theme, profil?.pivoterPieces ?: false)

@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -54,6 +55,7 @@ import java.io.File
 @Composable
 fun ProfilScreen(id: Int, vm: ProfilViewModel = viewModel(), onDeconnexion: () -> Unit) {
     val profil by remember(id) { vm.profil(id) }.collectAsState(initial = null)
+    //si il est en mode modification (edit ou pas)
     var edition by remember { mutableStateOf(false) }
     var nom by remember { mutableStateOf("") }
     var prenom by remember { mutableStateOf("") }
@@ -61,6 +63,7 @@ fun ProfilScreen(id: Int, vm: ProfilViewModel = viewModel(), onDeconnexion: () -
     var mdp by remember { mutableStateOf("") }
     var confirmation by remember { mutableStateOf("") }
     var erreur by remember { mutableStateOf("") }
+    //Pour dessiner le menu de choix de theme
     var menuOuvert by remember { mutableStateOf(false) }
     var confirmerSuppression by remember { mutableStateOf(false) }
 
@@ -123,20 +126,28 @@ fun ProfilScreen(id: Int, vm: ProfilViewModel = viewModel(), onDeconnexion: () -
             }
             Spacer(Modifier.height(50.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = {
-                    nom = p.nom
-                    prenom = p.prenom
-                    role = p.role
-                    mdp = ""
-                    confirmation = ""
-                    erreur = ""
-                    edition = true
-                }) {
-                    Text("Modifier le compte", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                Button(
+                    onClick = {
+                        nom = p.nom
+                        prenom = p.prenom
+                        role = p.role
+                        mdp = ""
+                        confirmation = ""
+                        erreur = ""
+                        edition = true
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Blue, contentColor = Color.White)
+                ) {
+                    Text("Modifier le compte", style = MaterialTheme.typography.bodySmall)
                 }
-                Text("·", color = Color.Gray)
-                TextButton(onClick = { confirmerSuppression = true }) {
-                    Text("Supprimer le compte", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                Spacer(Modifier.width(8.dp))
+                Button(
+                    onClick = { confirmerSuppression = true },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Red, contentColor = Color.White)
+                ) {
+                    Text("Supprimer le compte", style = MaterialTheme.typography.bodySmall)
                 }
             }
         } else {

@@ -21,8 +21,16 @@ data class BoardTheme(
 
 val ClassicWood = BoardTheme(
     "Classic Wood", Cream, WalnutBrown,
+
+    //*Pour avoir un meilleur contrat par rapport au board
+
+    //intérieur des pièces blanches et exterieur
     whiteFill = Color(0xFFFFF8E7), whiteOutline = Color(0xFF3B2A1A),
+
+    //intérieur des pièces noires et exterieur
     blackFill = Color(0xFF3B2A1A), blackOutline = Color(0xFF131000),
+
+    //la barre de bas de l'echequier et le fond
     background = Color(0xFFD2A57D), activeTurn = Color(0xFF5C3D24)
 )
 val OceanSlate = BoardTheme(
@@ -40,4 +48,5 @@ val ForestGreen = BoardTheme(
 
 val listeThemes = listOf(ClassicWood, OceanSlate, ForestGreen)
 
+//cherche dans listeThemes le thème dont le name est égal à nom et le retourne
 fun themeParNom(nom: String): BoardTheme = listeThemes.find { it.name == nom } ?: ForestGreen

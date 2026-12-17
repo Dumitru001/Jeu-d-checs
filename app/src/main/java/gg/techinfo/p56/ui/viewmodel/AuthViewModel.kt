@@ -21,7 +21,9 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
     private val dao = AppDatabase.get(app).profilDao()
 
     private fun hash(mdp: String) =
-        MessageDigest.getInstance("SHA-256").digest(mdp.toByteArray())
+        MessageDigest
+            .getInstance("SHA-256")
+            .digest(mdp.toByteArray())
             .joinToString("") { "%02x".format(it) }
 
     private fun sauverPhoto(bitmap: Bitmap): String {
@@ -31,7 +33,12 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun inscrire(
-        nom: String, prenom: String, mdp: String, confirmation: String, photo: Bitmap?,
+        nom: String,
+        prenom: String,
+        mdp: String,
+        confirmation:
+        String,
+        photo: Bitmap?,
         resultat: (Int?, String?) -> Unit
     ) {
         viewModelScope.launch {

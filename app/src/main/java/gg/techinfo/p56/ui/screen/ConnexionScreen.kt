@@ -31,8 +31,20 @@ fun ConnexionScreen(vm: AuthViewModel = viewModel(), onSucces: (Int) -> Unit) {
     var mdp by remember { mutableStateOf("") }
     var erreur by remember { mutableStateOf("") }
 
-    Column(Modifier.fillMaxSize().padding(24.dp).padding(top = 48.dp), verticalArrangement = Arrangement.Top) {
-        OutlinedTextField(nom, { nom = it }, label = { Text("Nom") }, modifier = Modifier.fillMaxWidth())
+    Column(
+        Modifier
+            .fillMaxSize()
+            .padding(24.dp)
+            .padding(top = 48.dp),
+        verticalArrangement = Arrangement.Top
+    )
+    {
+        OutlinedTextField(
+            nom,
+            { nom = it },
+            label = { Text("Nom") },
+            modifier = Modifier.fillMaxWidth()
+        )
         OutlinedTextField(
             mdp, { mdp = it }, label = { Text("Mot de passe") },
             visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth()

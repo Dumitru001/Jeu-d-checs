@@ -150,7 +150,10 @@ fun App() {
             }
             NavHost(nav, startDestination = "debut", modifier = Modifier.weight(1f)) {
                 composable("debut") {
-                    DebutScreen(onConnexion = { nav.navigate("connexion") }, onInscription = { nav.navigate("inscription") })
+                    DebutScreen(
+                        onConnexion = { nav.navigate("connexion") },
+                        onInscription = { nav.navigate("inscription") }
+                    )
                 }
                 composable("connexion") { ConnexionScreen(onSucces = { entrer(it) }) }
                 composable("inscription") { InscriptionScreen(onSucces = { entrer(it) }) }

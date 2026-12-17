@@ -30,6 +30,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.Button
 
+//*********PAGE PUZZLE
 @Composable
 fun AccueilScreen(
     profilId: Int,
@@ -56,7 +57,7 @@ fun AccueilScreen(
             Text(texte)
             Spacer(Modifier.height(16.dp))
             if (cases.isNotEmpty()) {
-                Column(Modifier.fillMaxWidth().widthIn(max = 480.dp)) {
+                Column(Modifier.widthIn(max = 280.dp).fillMaxWidth()) {
                     BarreTour(!tourBlancs, theme)
                     Echiquier(cases, selection, { vm.cliquer(it) }, Modifier.fillMaxWidth(), theme, coups)
                     BarreTour(tourBlancs, theme)
