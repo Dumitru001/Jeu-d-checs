@@ -92,6 +92,7 @@ fun PartieScreen(
     }
 }
 
+//Dessin de l'echiquier
 @Composable
 fun Echiquier(
     cases: List<String>,
@@ -131,9 +132,9 @@ fun Echiquier(
                         }
                         val prise = coupsPossibles[index]
                         if (prise == false) {
-                            Box(Modifier.size(10.dp).clip(CircleShape).background(Color.Yellow))
+                            Box(Modifier.size(10.dp).clip(CircleShape).background(Color.Yellow)) //Couleur positions valide
                         } else if (prise == true) {
-                            Box(Modifier.size(10.dp).clip(CircleShape).background(Color.Red))
+                            Box(Modifier.size(10.dp).clip(CircleShape).background(Color.Red)) //Couleur pour manger piece
                         }
                     }
                 }

@@ -75,7 +75,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.core:core-ktx:1.12.0")
 
-    //GITHUB
+    //GITHUB REGLES DU JEU
     implementation("com.github.bhlangonijr:chesslib:1.3.3")
 
     //RETROFIT
