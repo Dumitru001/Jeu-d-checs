@@ -36,13 +36,13 @@ class PartieViewModel : ViewModel() {
     val tour = _tour.asStateFlow()
 
     private val _son = MutableSharedFlow<Int>(extraBufferCapacity = 8)  // son à jouer
-    val son = _son.asSharedFlow()   // emits the R.raw id of the sound to play
+    val son = _son.asSharedFlow()
 
     private val _fin = MutableStateFlow<String?>(null)
-    val fin = _fin.asStateFlow()   // null = game going, otherwise "Blanc Gagne" / "Noir Gagne" / "Partie Nulle"
+    val fin = _fin.asStateFlow()   // null = game going, autremant "Blanc Gagne" / "Noir Gagne" / "Partie Nulle"
 
     private val _manges = MutableStateFlow<List<String>>(emptyList())
-    val manges = _manges.asStateFlow()   // every captured piece, in order
+    val manges = _manges.asStateFlow()   // toutes pieces capturés
 
 
     // Transforme le plateau chesslib en une liste de 64 textes, un par case
