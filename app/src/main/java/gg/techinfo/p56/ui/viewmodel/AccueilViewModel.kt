@@ -90,7 +90,7 @@ class AccueilViewModel : ViewModel() {
                 jouer(attendu) // bon coup : on le joue
                 if (!_fin.value) repondre() // puis l'ordinateur répond
             } else {
-                // Mauvais coup : son "fail" si le coup était légal mais pas le bon, "off" si illégal
+                // son "fail" si le coup était légal mais pas le bon, "off" si illégal
                 _son.tryEmit(if (legal) R.raw.fail else R.raw.off)
             }
         }
