@@ -13,8 +13,6 @@ import com.github.bhlangonijr.chesslib.move.Move
 import gg.techinfo.p56.R
 
 
-//Outils partages a effacer, car les functions existent deja dans les viewmodel, il ya des doublons de fonctions
-
 fun lireCases(board: Board): List<String> = (0..63).map { i ->
     val piece = board.getPiece(Square.squareAt(i))
     if (piece == Piece.NONE) "" else symbole(piece.fenSymbol)
